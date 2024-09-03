@@ -11,7 +11,10 @@ import SwiftUI
 struct InventoryApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            InventoryMainView()
+                .modelContainer(DataManager.container)
+                .preferredColorScheme(.dark)
+            
         }
     }
 }
