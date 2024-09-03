@@ -14,7 +14,7 @@ struct ItemListView: View {
     
     @Environment(\.modelContext) private var context
     
-    @Query private var items: [Item]
+    @Query(sort: \Item.date, order: .reverse) private var items: [Item]
     
     @State private var showAddSheet = false
     
@@ -28,9 +28,10 @@ struct ItemListView: View {
                 Section("Items") {
                     ForEach(items) { item in
                             ItemView(item: item)
-                       
                     }
                 }
+
+                
             }
             .navigationTitle("Added Items")
             .navigationBarTitleDisplayMode(.inline)
@@ -38,7 +39,7 @@ struct ItemListView: View {
                 Button(action: addItem) {
                     Label("Add new Item", systemImage: "plus.circle")
                         .foregroundStyle(.white)
-                        .frame(width: 180, height: 50)
+                        .frame(width: 160, height: 40)
                         .background(.blue)
                         
                         .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -50,7 +51,7 @@ struct ItemListView: View {
                     
                     Label("Delete All", systemImage: "trash")
                         .foregroundStyle(.white)
-                        .frame(width: 180, height: 50)
+                        .frame(width: 160, height: 40)
                         .background(.red)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                     

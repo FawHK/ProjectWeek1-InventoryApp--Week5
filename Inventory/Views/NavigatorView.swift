@@ -14,6 +14,10 @@ struct NavigatorView: View {
                 .tabItem {
                     Label(Tab.overview.title, systemImage: Tab.overview.icon)
                 }
+            CategorizedListsView()
+                .tabItem {
+                    Label(Tab.details.title, systemImage: Tab.details.icon)
+                }
             
         }
     }
@@ -21,4 +25,5 @@ struct NavigatorView: View {
 
 #Preview {
     NavigatorView()
+        .modelContainer(DataManager.container)
 }

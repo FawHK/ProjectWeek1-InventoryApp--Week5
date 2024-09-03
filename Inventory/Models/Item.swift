@@ -17,17 +17,17 @@ class Item: Identifiable {
     var quantity: Int
     var date: Date
     var photo: String
-//    var category: String
+    var category: String
     
-//    var selectedCategory: Categories {
-//        Categories(rawValue: category) ?? .devices
-//    }
+    var selectedCategory: Categories {
+        Categories(rawValue: category) ?? .devices
+    }
     
-    init(name: String, quantity: Int,date: Date , photo: String) {
+    init(name: String, quantity: Int,date: Date , photo: String, category: Categories ) {
         self.name = name
         self.quantity = quantity
         self.date = date
         self.photo = photo
-//        self.category = category.rawValue
+        self.category = category.title
     }
 }

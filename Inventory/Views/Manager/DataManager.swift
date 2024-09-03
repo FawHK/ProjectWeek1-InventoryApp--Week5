@@ -25,7 +25,7 @@ class DataManager {
             let container = try ModelContainer(for: Item.self, configurations: config)
             
             for entry in 1...3 {
-                let item = Item(name: "Entry", quantity: 0,date: Date() , photo: "")
+                let item = Item(name: "Entry", quantity: 0,date: Date() , photo: "", category: .furniture)
             }
             
             return container

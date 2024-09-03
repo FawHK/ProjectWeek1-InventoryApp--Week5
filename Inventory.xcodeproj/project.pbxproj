@@ -19,6 +19,7 @@
 		F5AF697D2C85DED30068CFDD /* Tab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AF697C2C85DED30068CFDD /* Tab.swift */; };
 		F5AF697F2C85DF320068CFDD /* Categories.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AF697E2C85DF320068CFDD /* Categories.swift */; };
 		F5F3B3C12C87288A0092E0E5 /* NavigatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F3B3C02C87288A0092E0E5 /* NavigatorView.swift */; };
+		F5F3B3C32C8742A90092E0E5 /* CategorizedListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F3B3C22C8742A90092E0E5 /* CategorizedListsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +36,7 @@
 		F5AF697C2C85DED30068CFDD /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
 		F5AF697E2C85DF320068CFDD /* Categories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Categories.swift; sourceTree = "<group>"; };
 		F5F3B3C02C87288A0092E0E5 /* NavigatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigatorView.swift; sourceTree = "<group>"; };
+		F5F3B3C22C8742A90092E0E5 /* CategorizedListsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorizedListsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,6 +71,7 @@
 			children = (
 				F5AF695F2C85B2070068CFDD /* Assets.xcassets */,
 				F5AF695B2C85B2050068CFDD /* InventoryApp.swift */,
+				F5AF69692C85B4080068CFDD /* InventoryMainView.swift */,
 				F5AF696B2C85B4AD0068CFDD /* Models */,
 				F5AF696C2C85B4C20068CFDD /* Views */,
 				F5AF69612C85B2070068CFDD /* Preview Content */,
@@ -95,7 +98,6 @@
 		F5AF696C2C85B4C20068CFDD /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				F5AF69692C85B4080068CFDD /* InventoryMainView.swift */,
 				F5F3B3C02C87288A0092E0E5 /* NavigatorView.swift */,
 				F5AF69722C85C0D10068CFDD /* Items */,
 				F5AF696F2C85B7480068CFDD /* Manager */,
@@ -116,6 +118,7 @@
 			isa = PBXGroup;
 			children = (
 				F5AF69732C85C0F80068CFDD /* ItemListView.swift */,
+				F5F3B3C22C8742A90092E0E5 /* CategorizedListsView.swift */,
 				F5AF69772C85C1150068CFDD /* SubViews */,
 			);
 			path = Items;
@@ -221,6 +224,7 @@
 				F5AF69742C85C0F90068CFDD /* ItemListView.swift in Sources */,
 				F5AF69762C85C1070068CFDD /* ItemView.swift in Sources */,
 				F5AF696A2C85B4080068CFDD /* InventoryMainView.swift in Sources */,
+				F5F3B3C32C8742A90092E0E5 /* CategorizedListsView.swift in Sources */,
 				F5AF697D2C85DED30068CFDD /* Tab.swift in Sources */,
 				F5AF69712C85B77F0068CFDD /* DataManager.swift in Sources */,
 				F5AF697F2C85DF320068CFDD /* Categories.swift in Sources */,

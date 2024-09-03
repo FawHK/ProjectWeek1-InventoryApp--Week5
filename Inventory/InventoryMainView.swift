@@ -9,7 +9,7 @@ import SwiftUI
 
 struct InventoryMainView: View {
     var body: some View {
-       ItemListView()
+       NavigatorView()
     }
 }
 

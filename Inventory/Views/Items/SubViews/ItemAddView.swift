@@ -70,8 +70,15 @@ struct ItemAddView: View {
         }
     }
     private func addItem() {
-        let item = Item(name: name, quantity: quantity,date: date , photo: photo)
-        context.insert(item)
+        
+        let item = Item(name: name, quantity: quantity,date: date , photo: photo, category: selectedCategory)
+        if item.selectedCategory == .devices {
+            context.insert(item)
+        } else if item.selectedCategory == .furniture {
+            context.insert(item)
+        } else {
+            context.insert(item)
+        }
         name = ""
         quantity = 0
         

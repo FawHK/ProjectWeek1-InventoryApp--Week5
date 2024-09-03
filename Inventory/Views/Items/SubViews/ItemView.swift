@@ -32,7 +32,10 @@ struct ItemView: View {
                     .font(.caption2)
                     .foregroundStyle(.gray.opacity(0.8))
             }
-//            Text(item.selectedCategory.title)
+            Text(item.category)
+                .font(.caption)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+         
         }
         .swipeActions {
             Button {
@@ -55,7 +58,4 @@ struct ItemView: View {
     }
 }
 
-//#Preview {
-//    ItemView(item: Item(name: "Table", quantity: 0, date: Date(), photo: ""))
-//        .modelContainer(DataManager.previewContainer)
-//}
+
