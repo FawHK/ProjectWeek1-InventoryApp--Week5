@@ -19,11 +19,14 @@ struct ItemView: View {
     
     @State private var showAlert = false
     
+    @State private var quantity = 0
+    
     
     // MARK: - Body
     
     var body: some View {
         HStack {
+            
             VStack(alignment: .leading) {
                 Text(item.name)
                     .font(.subheadline)
@@ -32,10 +35,30 @@ struct ItemView: View {
                     .font(.caption2)
                     .foregroundStyle(.gray.opacity(0.8))
             }
-            Text(item.category)
-                .font(.caption)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-         
+            
+            HStack {
+                Button {
+                    decreaseItemQty()
+                } label: {
+                    Image(systemName: "minus.circle")
+                
+            }
+                Text("\(item.quantity)")
+                    .font(.footnote)
+                    .padding(.horizontal, 30)
+//                    .frame(maxWidth: 20 ,alignment: .center)
+                
+       
+                Button {
+                    increaseItemQty(item)
+                } label : {
+                Image(systemName: "plus.circle")
+                        .resizable()
+                        .frame(width: 18, height: 18)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            
         }
         .swipeActions {
             Button {
@@ -53,9 +76,30 @@ struct ItemView: View {
             Text("Do you really want to delete \(item.name) ? Entry will be permanently deleted!")
         }
     }
+    
+    // MARK: - Functions
+    
     private func deleteItem() {
         context.delete(item)
     }
+    
+    private func increaseItemQty(_ item: Item) {
+            item.quantity += 1
+            print(item.quantity)
+    }
+    
+    private func decreaseItemQty() {
+        if item.quantity > 0 {
+            item.quantity -= 1
+        } else if item.quantity <= 0 {
+            context.delete(item)
+        }
+    }
+}
+#Preview {
+    let container = DataManager.previewContainer  // Force early initialization
+    return ItemView(item: Item(name: "hi", quantity: 0, date: Date(), photo: "", category: .devices))
+        .modelContainer(container)
 }
 
 

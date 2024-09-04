@@ -28,9 +28,9 @@ struct ItemListView: View {
                 Section("Items") {
                     ForEach(items) { item in
                             ItemView(item: item)
+                        
                     }
                 }
-
                 
             }
             .navigationTitle("Added Items")
@@ -41,7 +41,6 @@ struct ItemListView: View {
                         .foregroundStyle(.white)
                         .frame(width: 160, height: 40)
                         .background(.blue)
-                        
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                     
                 }

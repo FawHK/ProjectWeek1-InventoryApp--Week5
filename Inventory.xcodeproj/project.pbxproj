@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F55042362C88794000D6DCD7 /* Photos.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55042352C88794000D6DCD7 /* Photos.swift */; };
 		F5AF695C2C85B2050068CFDD /* InventoryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AF695B2C85B2050068CFDD /* InventoryApp.swift */; };
 		F5AF69602C85B2070068CFDD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F5AF695F2C85B2070068CFDD /* Assets.xcassets */; };
 		F5AF69632C85B2070068CFDD /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F5AF69622C85B2070068CFDD /* Preview Assets.xcassets */; };
@@ -23,6 +24,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		F55042352C88794000D6DCD7 /* Photos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photos.swift; sourceTree = "<group>"; };
 		F5AF69582C85B2050068CFDD /* Inventory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Inventory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5AF695B2C85B2050068CFDD /* InventoryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryApp.swift; sourceTree = "<group>"; };
 		F5AF695F2C85B2070068CFDD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -146,6 +148,7 @@
 			children = (
 				F5AF697C2C85DED30068CFDD /* Tab.swift */,
 				F5AF697E2C85DF320068CFDD /* Categories.swift */,
+				F55042352C88794000D6DCD7 /* Photos.swift */,
 			);
 			path = Enums;
 			sourceTree = "<group>";
@@ -220,6 +223,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F55042362C88794000D6DCD7 /* Photos.swift in Sources */,
 				F5F3B3C12C87288A0092E0E5 /* NavigatorView.swift in Sources */,
 				F5AF69742C85C0F90068CFDD /* ItemListView.swift in Sources */,
 				F5AF69762C85C1070068CFDD /* ItemView.swift in Sources */,

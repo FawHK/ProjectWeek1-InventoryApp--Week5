@@ -5,7 +5,7 @@
 //  Created by Fawwaz Hajj Khalid on 02.09.24.
 //
 
-import Foundation
+
 import SwiftUI
 
 enum Categories: String, CaseIterable, Identifiable {

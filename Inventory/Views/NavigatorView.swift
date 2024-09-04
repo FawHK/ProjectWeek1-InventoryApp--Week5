@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct NavigatorView: View {
+    
+    // MARK: - Body
+    
     var body: some View {
         TabView {
             ItemListView()
@@ -18,8 +21,11 @@ struct NavigatorView: View {
                 .tabItem {
                     Label(Tab.details.title, systemImage: Tab.details.icon)
                 }
-            
         }
+        .tabViewStyle(.automatic)
+        .background(.black)
+        .cornerRadius(30)
+        .ignoresSafeArea()
     }
 }
 

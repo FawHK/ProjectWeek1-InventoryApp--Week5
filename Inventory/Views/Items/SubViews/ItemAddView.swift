@@ -16,7 +16,7 @@ struct ItemAddView: View {
     @State private var name = ""
     @State private var quantity = 0
     @State private var date = Date()
-    @State private var photo  = ""
+    @State private var photo = ""
     @State private var selectedCategory: Categories = .devices
     
     @Binding var isPresented: Bool
@@ -85,6 +85,9 @@ struct ItemAddView: View {
         dismissSheet()
         
     }
+    
+    // MARK: - Functions
+    
     private func dismissSheet() {
         isPresented = false
     }

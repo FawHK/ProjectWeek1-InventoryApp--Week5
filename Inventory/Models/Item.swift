@@ -23,11 +23,13 @@ class Item: Identifiable {
         Categories(rawValue: category) ?? .devices
     }
     
+
+    
     init(name: String, quantity: Int,date: Date , photo: String, category: Categories ) {
         self.name = name
         self.quantity = quantity
         self.date = date
         self.photo = photo
-        self.category = category.title
+        self.category = category.rawValue
     }
 }
