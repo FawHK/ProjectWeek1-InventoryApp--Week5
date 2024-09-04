@@ -28,13 +28,11 @@ struct ItemListView: View {
                 Section("Items") {
                     ForEach(items) { item in
                             ItemView(item: item)
-                        
                     }
                 }
-                
             }
             .navigationTitle("Added Items")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
             HStack {
                 Button(action: addItem) {
                     Label("Add new Item", systemImage: "plus.circle")

@@ -36,26 +36,26 @@ struct ItemView: View {
                     .foregroundStyle(.gray.opacity(0.8))
             }
             
-            HStack {
-                Button {
-                    decreaseItemQty()
-                } label: {
+            HStack(alignment: .center) {
+                Button(action: decreaseItemQty) {
                     Image(systemName: "minus.circle")
-                
             }
+                .buttonStyle(BorderlessButtonStyle())
+               
                 Text("\(item.quantity)")
                     .font(.footnote)
-                    .padding(.horizontal, 30)
-//                    .frame(maxWidth: 20 ,alignment: .center)
+                    .padding(.horizontal, 3)
+                    .frame(maxWidth: 20 ,alignment: .center)
                 
        
                 Button {
-                    increaseItemQty(item)
-                } label : {
+                    increaseItemQty()
+                } label: {
                 Image(systemName: "plus.circle")
                         .resizable()
                         .frame(width: 18, height: 18)
                 }
+                .buttonStyle(BorderlessButtonStyle())
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
             
@@ -83,9 +83,10 @@ struct ItemView: View {
         context.delete(item)
     }
     
-    private func increaseItemQty(_ item: Item) {
+    private func increaseItemQty() {
+        if item.quantity >= 0 {
             item.quantity += 1
-            print(item.quantity)
+        }
     }
     
     private func decreaseItemQty() {
