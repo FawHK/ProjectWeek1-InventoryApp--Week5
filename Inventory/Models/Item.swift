@@ -16,7 +16,7 @@ class Item: Identifiable {
     var name: String
     var quantity: Int
     var date: Date
-    var photo: String
+    var photo: Data?
     var category: String
     
     var selectedCategory: Categories {
@@ -25,7 +25,7 @@ class Item: Identifiable {
     
 
     
-    init(name: String, quantity: Int,date: Date , photo: String, category: Categories ) {
+    init(name: String, quantity: Int,date: Date , photo: Data?, category: Categories ) {
         self.name = name
         self.quantity = quantity
         self.date = date

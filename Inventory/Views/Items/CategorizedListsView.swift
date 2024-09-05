@@ -85,6 +85,7 @@ struct CategorizedListsView: View {
 }
 
 #Preview {
-    CategorizedListsView()
-        .modelContainer(DataManager.container)
+    let container = DataManager.previewContainer  // Force early initialization
+    return CategorizedListsView()
+        .modelContainer(container)
 }

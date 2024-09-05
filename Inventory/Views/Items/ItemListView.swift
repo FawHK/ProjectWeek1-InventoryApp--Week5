@@ -27,7 +27,12 @@ struct ItemListView: View {
             List {
                 Section("Items") {
                     ForEach(items) { item in
+                        NavigationLink {
+                            ItemDetailView(item: item)
+                        } label: {
                             ItemView(item: item)
+                        }
+                            
                     }
                 }
             }
@@ -80,6 +85,7 @@ struct ItemListView: View {
 }
 
 #Preview {
-    ItemListView()
-        .modelContainer(DataManager.container)
+    let container = DataManager.previewContainer  // Force early initialization
+    return ItemListView()
+        .modelContainer(container)
 }

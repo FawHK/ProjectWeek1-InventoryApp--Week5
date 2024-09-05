@@ -22,14 +22,15 @@ struct NavigatorView: View {
                     Label(Tab.details.title, systemImage: Tab.details.icon)
                 }
         }
-        .tabViewStyle(.automatic)
-        .background(.black)
-        .cornerRadius(30)
-        .ignoresSafeArea()
+//        .tabViewStyle(.automatic)
+//        .background(.black)
+//        .cornerRadius(30)
+//        .ignoresSafeArea()
     }
 }
 
 #Preview {
-    NavigatorView()
-        .modelContainer(DataManager.container)
+    let container = DataManager.previewContainer  // Force early initialization
+    return NavigatorView()
+        .modelContainer(container)
 }

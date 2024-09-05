@@ -14,6 +14,7 @@ struct InventoryMainView: View {
 }
 
 #Preview {
-    InventoryMainView()
-        .modelContainer(DataManager.container)
+    let container = DataManager.previewContainer  // Force early initialization
+    return InventoryMainView()
+        .modelContainer(container)
 }

@@ -16,9 +16,8 @@ struct ItemAddView: View {
     @State private var name = ""
     @State private var quantity = 0
     @State private var date = Date()
-    @State private var photo = ""
     @State private var selectedCategory: Categories = .devices
-    @State private var pics: [String] = ["furnitrueImage", "devicesImage", "toolsImage"]
+    @State private var photo: Data?
     
     @Binding var isPresented: Bool
     
@@ -47,23 +46,11 @@ struct ItemAddView: View {
                         .keyboardType(.numberPad)
                 }
                 Section("Choose Photo") {
-                    Picker("", selection: $photo) {
-                        ForEach(pics, id: \.self) { pic in
-                            HStack {
-                                Image(pic)
-                                    .resizable()
-                                    .frame(width: 40, height: 40)
-                                    .clipShape(Circle())
-                                Text("\(pic)")
-                            }
-                            .tag(pic)
-                        }
-                    }
-                    .pickerStyle(.wheel)
+                    PhotoView(photo: $photo)
                 }
                 Section("Date") {
                     DatePicker("Select Date", selection: $date)
-                        .datePickerStyle(.compact)
+                        .datePickerStyle(.graphical)
                         
                 }
                 
@@ -88,13 +75,6 @@ struct ItemAddView: View {
     private func addItem() {
         
         let item = Item(name: name, quantity: quantity,date: date , photo: photo, category: selectedCategory)
-//        if item.selectedCategory == .devices  {
-//            context.insert(item)
-//        } else if item.selectedCategory == .furniture {
-//            context.insert(item)
-//        } else {
-//            context.insert(item)
-//        }
         context.insert(item)
         name = ""
         quantity = 0
@@ -111,6 +91,7 @@ struct ItemAddView: View {
 }
 
 #Preview {
-    ItemAddView(isPresented: .constant(false))
-        .modelContainer(DataManager.container)
+    let container = DataManager.previewContainer  // Force early initialization
+    return ItemAddView(isPresented: .constant(false))
+        .modelContainer(container)
 }
