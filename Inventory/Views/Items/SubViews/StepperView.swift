@@ -29,20 +29,20 @@ struct StepperView: View {
                 }
             } label: {
                 Image(systemName: "minus.circle")
-        }
+            }
             .buttonStyle(BorderlessButtonStyle())
-            .tint(.blue)
-           
+            .tint(item.quantity <= 1 ? .red : .blue)
+            
             Text("\(item.quantity)")
                 .font(.footnote)
                 .padding(.horizontal, 5)
                 .frame(maxWidth: 28 ,alignment: .center)
             
-   
+            
             Button(action: increaseItemQty) {
-            Image(systemName: "plus.circle")
-//                        .resizable()
-//                        .frame(width: 18, height: 18)
+                Image(systemName: "plus.circle")
+                //                        .resizable()
+                //                        .frame(width: 18, height: 18)
             }
             .buttonStyle(BorderlessButtonStyle())
             .tint(.green)
@@ -66,8 +66,8 @@ struct StepperView: View {
     private func decreaseItemQty() {
         if item.quantity > 0 {
             item.quantity -= 1
-        } else if item.quantity == 0 {
-            deleteAlert.toggle()
+        } else if item.quantity < 1 {
+//            deleteAlert.toggle()
             context.delete(item)
         }
     }

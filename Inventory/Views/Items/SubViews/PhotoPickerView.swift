@@ -8,7 +8,7 @@
 import SwiftUI
 import PhotosUI
 
-struct PhotoView: View {
+struct PhotoPickerView: View {
     
     // MARK: - Properties
     

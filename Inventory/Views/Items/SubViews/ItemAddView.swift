@@ -46,7 +46,7 @@ struct ItemAddView: View {
                         .keyboardType(.numberPad)
                 }
                 Section("Choose Photo") {
-                    PhotoView(photo: $photo)
+                    PhotoPickerView(photo: $photo)
                 }
                 Section("Date") {
                     DatePicker("Select Date", selection: $date)

@@ -21,7 +21,7 @@ struct ItemView: View {
     
     @State private var quantity = 0
     
-//    @State private var deleteAlert = false
+    
     
     // MARK: - Body
     
@@ -36,34 +36,8 @@ struct ItemView: View {
                     .font(.caption2)
                     .foregroundStyle(.gray.opacity(0.8))
             }
+            
             StepperView(item: item)
-//            HStack(alignment: .center) {
-//                Button {
-//                    decreaseItemQty()
-//                    if item.quantity <= 1 {
-//                        deleteAlert.toggle()
-//                    }
-//                } label: {
-//                    Image(systemName: "minus.circle")
-//            }
-//                .buttonStyle(BorderlessButtonStyle())
-//                .tint(.blue)
-//               
-//                Text("\(item.quantity)")
-//                    .font(.footnote)
-//                    .padding(.horizontal, 5)
-//                    .frame(maxWidth: 28 ,alignment: .center)
-//                
-//       
-//                Button(action: increaseItemQty) {
-//                Image(systemName: "plus.circle")
-////                        .resizable()
-////                        .frame(width: 18, height: 18)
-//                }
-//                .buttonStyle(BorderlessButtonStyle())
-//                .tint(.green)
-//            }
-//            .frame(maxWidth: .infinity, alignment: .trailing)
             
         }
         .swipeActions {
@@ -81,13 +55,6 @@ struct ItemView: View {
         } message: {
             Text("Do you really want to delete \(item.name) ? Entry will be permanently deleted!")
         }
-//        .alert("Delete item", isPresented: $deleteAlert) {
-//            Button(role: .destructive, action: decreaseItemQty) {
-//                Text("delete")
-//            }
-//        } message: {
-//            Text("Attention!! this will delete your Item permanently")
-//        }
     }
     
     // MARK: - Functions
@@ -95,25 +62,8 @@ struct ItemView: View {
     private func deleteItem() {
         context.delete(item)
     }
-    
-//    private func increaseItemQty() {
-//        if item.quantity >= 0 {
-//            item.quantity += 1
-//        }
-//    }
-//    
-//    private func decreaseItemQty() {
-//        if item.quantity > 0 {
-//            item.quantity -= 1
-//        }
-//        if item.quantity < 1 {
-//            deleteAlert.toggle()
-//            deleteItem()
-//         
-//        }
-//    }
-
 }
+
 #Preview {
     let container = DataManager.previewContainer  // Force early initialization
     return ItemView(item: Item(name: "hi", quantity: 0, date: Date(), photo: nil, category: .devices))
