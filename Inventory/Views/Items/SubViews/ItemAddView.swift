@@ -39,13 +39,14 @@ struct ItemAddView: View {
                                     .tag(category)
                             }
                         }
+                        .tint(.blue)
                     }
                 }
                 Section("Quantity") {
-                    TextField("Enter Quantity", value: $quantity, formatter: NumberFormatter())
+                        TextField("Enter Quantity", value: $quantity, formatter: NumberFormatter())
                         .keyboardType(.numberPad)
                 }
-                Section("Choose Photo") {
+                Section {
                     PhotoPickerView(photo: $photo)
                 }
                 Section("Date") {
@@ -72,6 +73,9 @@ struct ItemAddView: View {
             }
         }
     }
+    
+    // MARK: - Functions
+    
     private func addItem() {
         
         let item = Item(name: name, quantity: quantity,date: date , photo: photo, category: selectedCategory)
@@ -82,9 +86,6 @@ struct ItemAddView: View {
         dismissSheet()
         
     }
-    
-    // MARK: - Functions
-    
     private func dismissSheet() {
         isPresented = false
     }

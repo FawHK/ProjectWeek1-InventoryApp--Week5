@@ -14,6 +14,8 @@ struct StepperView: View {
     
     @Environment(\.modelContext) private var context
     
+    @Environment(\.dismiss) private var dismiss
+    
     var item: Item
     
     @State private var deleteAlert = false
@@ -22,12 +24,7 @@ struct StepperView: View {
     
     var body: some View {
         HStack(alignment: .center) {
-            Button {
-                decreaseItemQty()
-                if item.quantity < 1 {
-                    deleteAlert.toggle()
-                }
-            } label: {
+            Button(action: decreaseItemQty) {
                 Image(systemName: "minus.circle")
             }
             .buttonStyle(BorderlessButtonStyle())
@@ -41,8 +38,6 @@ struct StepperView: View {
             
             Button(action: increaseItemQty) {
                 Image(systemName: "plus.circle")
-                //                        .resizable()
-                //                        .frame(width: 18, height: 18)
             }
             .buttonStyle(BorderlessButtonStyle())
             .tint(.green)
@@ -50,7 +45,7 @@ struct StepperView: View {
         .frame(maxWidth: .infinity, alignment: .trailing)
         
         .alert("Delete item", isPresented: $deleteAlert) {
-            Button(role: .destructive, action: decreaseItemQty) {
+            Button(role: .destructive, action: deleteItem) {
                 Text("delete")
             }
         } message: {
@@ -64,12 +59,15 @@ struct StepperView: View {
     }
     
     private func decreaseItemQty() {
-        if item.quantity > 0 {
+        if item.quantity > 1 {
             item.quantity -= 1
-        } else if item.quantity < 1 {
-//            deleteAlert.toggle()
-            context.delete(item)
+        } else {
+            deleteAlert.toggle()
         }
+    }
+    private func deleteItem() {
+        context.delete(item)
+        dismiss()
     }
 }
 

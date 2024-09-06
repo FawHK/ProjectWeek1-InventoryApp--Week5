@@ -27,7 +27,6 @@ struct ItemView: View {
     
     var body: some View {
         HStack {
-            Image(systemName: item.selectedCategory.icon)
             VStack(alignment: .leading) {
                 Text(item.name)
                     .font(.subheadline)

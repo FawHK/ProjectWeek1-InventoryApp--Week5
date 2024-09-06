@@ -13,8 +13,6 @@ struct ItemDetailView: View {
     
     // MARK: Properties
     
-    
-    
     let item: Item
     
     @State private var photo: Data?
@@ -22,36 +20,25 @@ struct ItemDetailView: View {
     @State private var photoPickerItem: PhotosPickerItem?
     
     
+    
+    
+    
     // MARK: - Body
     
     var body: some View {
-        NavigationStack {
-            GeometryReader { proxy in
-                
-                
-                //                Image(.devices)
-                //                    .resizable()
-                //                    .scaledToFill()
-                //                    .frame(width: 400, height: 250)
-                //                    .clipShape(UnevenRoundedRectangle(
-                //                        topLeadingRadius: 50, bottomLeadingRadius: 90, bottomTrailingRadius: 50, topTrailingRadius: 90
-                //                    ))
-                
-                
-                
-                
-                
-                
+        VStack {
+            Text(item.name)
+                .font(.largeTitle)
+                .bold()
+ 
+
                 if let data = item.photo ,let image = UIImage(data: data) {
                     Image(uiImage: image)
                         .resizable()
-//                        .scaledToFill()
                         .frame(width: 393, height: 250)
                         .clipShape(UnevenRoundedRectangle(
                             topLeadingRadius: 50, bottomLeadingRadius: 90, bottomTrailingRadius: 50, topTrailingRadius: 90
                         ))
-                    
-                    
                 } else {
                     ZStack {
                         Rectangle()
@@ -60,14 +47,65 @@ struct ItemDetailView: View {
                                 topLeadingRadius: 50, bottomLeadingRadius: 90, bottomTrailingRadius: 50, topTrailingRadius: 90
                             ))
                         
-//                                                NavigationLink(destination: PhotoPickerView(photo: $photo)) {
                         Image(systemName: "camera")
                             .font(.largeTitle)
                             .foregroundStyle(.white.opacity(0.1))
-//                                                }
+ 
                     }
                     .frame(height: 250)
+                    
                 }
+
+            Divider()
+                .padding()
+                .padding(.bottom, 50)
+        
+            VStack {
+                HStack {
+                    Text("Category: ")
+                        .font(.title3)
+                    
+                    Text(item.selectedCategory.title)
+                        .font(.title3)
+                        .bold()
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.red.opacity(0.3))
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+                
+                HStack {
+                    Text("Date Added: ")
+                        .font(.title3)
+                    
+                    Text(item.date, format: .dateTime.day(.defaultDigits).month(.wide).year())
+                        .font(.title3)
+                        .bold()
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.blue.opacity(0.3))
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+                
+                HStack {
+                    Text("Quantity: ")
+                        .font(.title3)
+                    
+                    Text(String(item.quantity))
+                        .font(.title3)
+                        .bold()
+                    Text("Pcs.")
+                        .padding(.top, 6)
+                        .font(.footnote)
+                        .bold()
+                
+                }
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.mint.opacity(0.3))
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+             
+                Spacer()
             }
         }
     }

@@ -20,8 +20,11 @@ struct PhotoPickerView: View {
     // MARK: - Body
     
     var body: some View {
-        VStack {
+        HStack {
             PhotosPicker("Select Photo", selection: $photoPickerItem, matching: .images)
+                Image(systemName: "camera.fill")
+                .foregroundStyle(.blue)
+                
             
             if let photo,let image = UIImage(data: photo) {
                 Image(uiImage: image)
@@ -32,6 +35,8 @@ struct PhotoPickerView: View {
             
             
         }
+        .foregroundStyle(.blue)
+        
         .onChange(of: photoPickerItem) {
             Task {
                 if let data = try? await photoPickerItem?.loadTransferable(type: Data.self) {
@@ -44,6 +49,4 @@ struct PhotoPickerView: View {
     }
 }
 
-//#Preview {
-//    PhotoView()
-//}
+

@@ -68,9 +68,7 @@ struct CategorizedListsView: View {
                 
                 Text(String(TotalItems))
                     .fontWeight(.heavy)
-                    .foregroundStyle(.red)
-                   
-                
+                    .foregroundStyle(.blue)
             }
             .padding()
             .frame(maxWidth: .infinity)
