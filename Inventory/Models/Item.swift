@@ -11,7 +11,7 @@ import SwiftUI
 
 @Model
 class Item: Identifiable {
-    let id = UUID()
+    var id = UUID()
     
     var name: String
     var quantity: Int

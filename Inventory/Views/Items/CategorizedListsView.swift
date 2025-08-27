@@ -40,7 +40,7 @@ struct CategorizedListsView: View {
     
    var body: some View {
        
-//       var _ = print(devices.first?.quantity) PRINT IF THERE IS ITEMS IN ARRAY
+//       var _ = print(devices.first?.quantity) 
         NavigationStack {
             List {
                 Section("Devices") {

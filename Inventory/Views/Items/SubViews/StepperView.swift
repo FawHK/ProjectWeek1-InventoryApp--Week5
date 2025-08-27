@@ -52,6 +52,9 @@ struct StepperView: View {
             Text("Attention!! this will delete your Item permanently")
         }
     }
+    
+    // MARK: - Functions
+    
     private func increaseItemQty() {
         if item.quantity >= 0 {
             item.quantity += 1

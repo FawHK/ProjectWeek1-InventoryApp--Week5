@@ -22,8 +22,8 @@ enum Tab: String, CaseIterable, Identifiable {
     
     var icon: String {
         switch self {
-        case .overview: "list.bullet.rectangle"
-        case .details: "note.text"
+        case .overview: "house.fill"
+        case .details: "list.bullet.rectangle"
         }
     }
 }

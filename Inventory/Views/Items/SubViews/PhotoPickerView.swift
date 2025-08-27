@@ -29,11 +29,9 @@ struct PhotoPickerView: View {
             if let photo,let image = UIImage(data: photo) {
                 Image(uiImage: image)
                     .resizable()
-                    .scaledToFit()
-                    .frame(width: 300, height: 300)
+                    .frame(width: 100, height: 100)
+                    .clipShape(Circle())
             }
-            
-            
         }
         .foregroundStyle(.blue)
         

@@ -6,21 +6,17 @@
 //
 
 import SwiftUI
-import SwiftData
-import PhotosUI
+
 
 struct ItemDetailView: View {
     
-    // MARK: Properties
+    // MARK: - Properties
     
     let item: Item
     
     @State private var photo: Data?
     
-    @State private var photoPickerItem: PhotosPickerItem?
-    
-    
-    
+
     
     
     // MARK: - Body

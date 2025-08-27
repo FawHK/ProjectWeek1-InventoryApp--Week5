@@ -22,10 +22,7 @@ struct NavigatorView: View {
                     Label(Tab.details.title, systemImage: Tab.details.icon)
                 }
         }
-//        .tabViewStyle(.automatic)
-//        .background(.black)
-//        .cornerRadius(30)
-//        .ignoresSafeArea()
+        .ignoresSafeArea()
     }
 }
 
@@ -33,4 +30,5 @@ struct NavigatorView: View {
     let container = DataManager.previewContainer  // Force early initialization
     return NavigatorView()
         .modelContainer(container)
+        .preferredColorScheme(.dark)
 }
